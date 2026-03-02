@@ -7,13 +7,13 @@ type ILogoProps = {
 const Logo = (props: ILogoProps) => {
   const size = props.xl ? '44' : '32';
   const fontStyle = props.xl
-    ? 'font-semibold text-3xl'
-    : 'font-semibold text-xl';
+    ? 'font-semibold text-3xl tracking-tight'
+    : 'font-semibold text-xl tracking-tight';
 
   return (
     <span className={`inline-flex items-center text-gray-900 ${fontStyle}`}>
       <svg
-        className="mr-1 stroke-current text-primary-500"
+        className="mr-2 stroke-current text-primary-500"
         xmlns="http://www.w3.org/2000/svg"
         width={size}
         height={size}
@@ -23,11 +23,9 @@ const Logo = (props: ILogoProps) => {
         strokeLinecap="round"
         strokeLinejoin="round"
       >
-        <path d="M0 0h24v24H0z" stroke="none" />
-        <rect x="3" y="12" width="6" height="8" rx="1" />
-        <rect x="9" y="8" width="6" height="12" rx="1" />
-        <rect x="15" y="4" width="6" height="16" rx="1" />
-        <path d="M4 20h14" />
+        <path d="M5 5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-8l-5 3v-3H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" />
+        <path d="M8 10h8" />
+        <path d="M8 13h6" />
       </svg>
 
       {AppConfig.site_name}
