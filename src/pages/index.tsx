@@ -18,6 +18,7 @@ const Index = () => {
   const [bill, setBill] = useState('84.5');
   const [taxRate, setTaxRate] = useState('8.25');
   const [tipRate, setTipRate] = useState(20);
+  const [customTip, setCustomTip] = useState('');
   const [people, setPeople] = useState('2');
   const [tipOnAfterTax, setTipOnAfterTax] = useState(false);
   const [roundUp, setRoundUp] = useState(false);
@@ -48,9 +49,20 @@ const Index = () => {
     setBill('84.5');
     setTaxRate('8.25');
     setTipRate(20);
+    setCustomTip('');
     setPeople('2');
     setTipOnAfterTax(false);
     setRoundUp(false);
+  };
+
+  const adjustPeople = (amount: number) => {
+    const currentPeople = Math.max(Number.parseInt(people, 10) || 1, 1);
+    setPeople(String(Math.max(currentPeople + amount, 1)));
+  };
+
+  const chooseTip = (option: number) => {
+    setTipRate(option);
+    setCustomTip('');
   };
 
   return (
@@ -61,7 +73,7 @@ const Index = () => {
       </Head>
 
       <div className="min-h-screen overflow-hidden bg-cream text-ink">
-        <header className="relative z-10 border-b border-ink/10">
+        <header className="absolute inset-x-0 top-0 z-10">
           <div className="mx-auto flex max-w-6xl items-center justify-between p-5 lg:px-8">
             <Link
               href="/"
@@ -100,11 +112,11 @@ const Index = () => {
         </header>
 
         <main>
-          <section className="relative mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-24">
+          <section className="relative mx-auto flex min-h-screen max-w-6xl items-center px-5 pb-12 pt-24 lg:px-8 lg:py-20">
             <div className="pointer-events-none absolute -right-40 -top-24 size-96 rounded-full bg-coral/15 blur-3xl" />
             <div className="pointer-events-none absolute -left-52 top-80 size-80 rounded-full bg-mint/50 blur-3xl" />
 
-            <div className="relative grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+            <div className="relative grid w-full items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
               <div className="max-w-xl">
                 <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white/70 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-muted">
                   <span className="size-2 rounded-full bg-coral" />
@@ -114,12 +126,12 @@ const Index = () => {
                   Tip the right amount,
                   <span className="block text-coral">every time.</span>
                 </h1>
-                <p className="mt-7 max-w-lg text-lg leading-8 text-muted">
+                <p className="mt-6 max-w-lg text-lg leading-8 text-muted">
                   A clear, no-stress tip calculator for restaurants, coffee
                   shops, delivery, and any shared bill. Add tax, split the
                   check, and get back to the table.
                 </p>
-                <div className="mt-8 flex flex-wrap gap-5 text-sm font-semibold text-muted">
+                <div className="mt-6 flex flex-wrap gap-5 text-sm font-semibold text-muted">
                   <span className="flex items-center gap-2">
                     <span className="text-coral">✓</span> Works on any device
                   </span>
@@ -129,9 +141,9 @@ const Index = () => {
                 </div>
               </div>
 
-              <div id="calculator" className="scroll-mt-8">
-                <div className="rounded-[2rem] border border-ink/10 bg-white p-5 shadow-card sm:p-8">
-                  <div className="mb-7 flex items-start justify-between gap-4">
+              <div id="calculator" className="min-w-0 scroll-mt-8">
+                <div className="w-full min-w-0 rounded-[2rem] border border-ink/10 bg-white p-5 shadow-card sm:p-6">
+                  <div className="mb-5 flex items-start justify-between gap-4">
                     <div>
                       <p className="text-sm font-bold uppercase tracking-[0.14em] text-coral">
                         Your bill
@@ -149,7 +161,7 @@ const Index = () => {
                     </button>
                   </div>
 
-                  <div className="grid gap-5 sm:grid-cols-2">
+                  <div className="grid gap-4 sm:grid-cols-2">
                     <label className="block">
                       <span className="mb-2 block text-sm font-bold text-ink">
                         Bill amount
@@ -196,104 +208,85 @@ const Index = () => {
                     </label>
                   </div>
 
-                  <fieldset className="mt-6">
-                    <legend className="mb-3 text-sm font-bold text-ink">
+                  <fieldset className="mt-5">
+                    <legend className="mb-2 text-sm font-bold text-ink">
                       Tip percentage
                     </legend>
-                    <div className="grid grid-cols-4 gap-2">
+                    <div className="grid min-w-0 grid-cols-4 gap-1.5 sm:grid-cols-6">
                       {tipOptions.map((option) => (
                         <button
                           key={option}
                           type="button"
-                          onClick={() => setTipRate(option)}
+                          onClick={() => chooseTip(option)}
                           aria-pressed={tipRate === option}
-                          className={`rounded-xl py-3 text-sm font-bold transition-all focus:outline-none focus:ring-2 focus:ring-coral/40 ${tipRate === option ? 'bg-ink text-cream shadow-sm' : 'border border-ink/10 bg-cream text-muted hover:border-ink/30 hover:text-ink'}`}
+                          className={`min-h-11 min-w-0 rounded-lg text-sm font-bold transition-all focus:outline-none focus:ring-2 focus:ring-coral/40 ${tipRate === option ? 'bg-ink text-cream shadow-sm' : 'border border-ink/10 bg-cream text-muted hover:border-ink/30 hover:text-ink'}`}
                         >
                           {option}%
                         </button>
                       ))}
-                    </div>
-                    <label className="mt-3 block">
-                      <span className="sr-only">Custom tip percentage</span>
-                      <span className="relative block">
-                        <input
-                          className="field pr-9"
-                          inputMode="decimal"
-                          min="0"
-                          step="1"
-                          type="number"
-                          value={tipRate}
-                          onChange={(event) =>
-                            setTipRate(Number(event.target.value) || 0)
-                          }
-                          aria-label="Custom tip percentage"
-                        />
-                        <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-lg font-semibold text-muted">
-                          %
+                      <label className="col-span-4 block min-w-0 sm:col-span-2">
+                        <span className="sr-only">Custom tip percentage</span>
+                        <span className="relative block">
+                          <input
+                            className="field h-11 min-w-0 px-3 pr-9 text-center text-sm"
+                            inputMode="decimal"
+                            min="0"
+                            step="1"
+                            type="number"
+                            placeholder="Custom"
+                            value={customTip}
+                            onChange={(event) => {
+                              setCustomTip(event.target.value);
+                              setTipRate(Number(event.target.value) || 0);
+                            }}
+                            aria-label="Custom tip percentage"
+                          />
+                          <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-muted">
+                            %
+                          </span>
                         </span>
-                      </span>
-                    </label>
+                      </label>
+                    </div>
                   </fieldset>
 
-                  <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                    <button
-                      type="button"
-                      onClick={() => setTipOnAfterTax(false)}
-                      aria-pressed={!tipOnAfterTax}
-                      className={`rounded-xl border px-4 py-3 text-left text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-coral/40 ${!tipOnAfterTax ? 'border-coral bg-coral/10 text-ink' : 'border-ink/10 text-muted hover:border-ink/30'}`}
-                    >
-                      <span className="block font-bold">Before tax</span>
-                      <span className="mt-1 block text-xs">
-                        Tip on the menu price
-                      </span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setTipOnAfterTax(true)}
-                      aria-pressed={tipOnAfterTax}
-                      className={`rounded-xl border px-4 py-3 text-left text-sm transition-colors focus:outline-none focus:ring-2 focus:ring-coral/40 ${tipOnAfterTax ? 'border-coral bg-coral/10 text-ink' : 'border-ink/10 text-muted hover:border-ink/30'}`}
-                    >
-                      <span className="block font-bold">After tax</span>
-                      <span className="mt-1 block text-xs">
-                        Tip on the final subtotal
-                      </span>
-                    </button>
-                  </div>
-
-                  <label className="mt-5 flex cursor-pointer items-center justify-between gap-4 rounded-xl bg-cream px-4 py-3">
-                    <span>
-                      <span className="block text-sm font-bold">
-                        Round up each person&apos;s share
-                      </span>
-                      <span className="mt-1 block text-xs text-muted">
-                        Make splitting the bill easier
-                      </span>
-                    </span>
-                    <input
-                      className="toggle"
-                      type="checkbox"
-                      checked={roundUp}
-                      onChange={(event) => setRoundUp(event.target.checked)}
-                      aria-label="Round up each person's share"
-                    />
-                  </label>
-
-                  <div className="mt-7 rounded-2xl bg-ink p-5 text-cream sm:p-6">
-                    <div className="flex items-end justify-between gap-4">
-                      <div>
-                        <p className="text-sm font-semibold text-cream/60">
+                  <div className="mt-5 rounded-2xl bg-ink p-4 text-cream sm:p-5">
+                    <div className="flex min-w-0 items-end justify-between gap-3">
+                      <div className="min-w-0">
+                        <p className="text-xs font-semibold text-cream/60">
                           Each person pays
                         </p>
-                        <p className="mt-2 font-display text-5xl font-bold tracking-[-0.04em]">
+                        <p className="mt-1 font-display text-4xl font-bold tracking-[-0.04em] sm:text-5xl">
                           {formatMoney(result.perPerson)}
                         </p>
                       </div>
-                      <span className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold text-cream/80">
-                        {result.peopleCount}{' '}
-                        {result.peopleCount === 1 ? 'person' : 'people'}
-                      </span>
+                      <div className="mb-1 flex shrink-0 items-center gap-2 text-xs font-semibold text-cream/60">
+                        <span className="hidden sm:inline">For</span>
+                        <div className="flex items-center gap-1 rounded-full border border-white/15 bg-white/5 p-1 text-cream">
+                          <button
+                            type="button"
+                            onClick={() => adjustPeople(-1)}
+                            disabled={result.peopleCount <= 1}
+                            className="flex size-11 items-center justify-center rounded-full bg-white/10 text-lg transition-colors hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-40"
+                            aria-label="Decrease number of people"
+                          >
+                            −
+                          </button>
+                          <span className="min-w-7 text-center text-sm font-bold">
+                            {result.peopleCount}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => adjustPeople(1)}
+                            className="flex size-11 items-center justify-center rounded-full bg-white/10 text-lg transition-colors hover:bg-white/20"
+                            aria-label="Increase number of people"
+                          >
+                            +
+                          </button>
+                        </div>
+                        <span>people</span>
+                      </div>
                     </div>
-                    <div className="mt-6 grid grid-cols-3 gap-3 border-t border-white/10 pt-4 text-sm">
+                    <div className="mt-4 grid grid-cols-3 gap-3 border-t border-white/10 pt-3 text-xs sm:text-sm">
                       <div>
                         <p className="text-cream/50">Tip</p>
                         <p className="mt-1 font-bold">
@@ -315,21 +308,30 @@ const Index = () => {
                     </div>
                   </div>
 
-                  <label className="mt-6 block">
-                    <span className="mb-2 block text-sm font-bold text-ink">
-                      Number of people
-                    </span>
-                    <input
-                      className="field"
-                      inputMode="numeric"
-                      min="1"
-                      step="1"
-                      type="number"
-                      value={people}
-                      onChange={(event) => setPeople(event.target.value)}
-                      aria-label="Number of people"
-                    />
-                  </label>
+                  <div className="mt-4 grid grid-cols-2 gap-2">
+                    <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-coral/20 bg-coral/5 px-3 py-2.5 text-xs font-semibold text-ink">
+                      <input
+                        className="size-4 accent-coral"
+                        type="checkbox"
+                        checked={!tipOnAfterTax}
+                        onChange={(event) =>
+                          setTipOnAfterTax(!event.target.checked)
+                        }
+                        aria-label="Calculate tip before tax"
+                      />
+                      Tip before tax
+                    </label>
+                    <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-coral/20 bg-coral/5 px-3 py-2.5 text-xs font-semibold text-ink">
+                      <input
+                        className="size-4 accent-coral"
+                        type="checkbox"
+                        checked={roundUp}
+                        onChange={(event) => setRoundUp(event.target.checked)}
+                        aria-label="Round up each person's share"
+                      />
+                      Round up share
+                    </label>
+                  </div>
                 </div>
               </div>
             </div>
