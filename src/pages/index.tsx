@@ -1,4 +1,5 @@
 import Head from 'next/head';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
 
@@ -13,6 +14,39 @@ const currency = new Intl.NumberFormat('en-US', {
 const tipOptions = [15, 18, 20, 25];
 
 const formatMoney = (value: number) => currency.format(value);
+
+const steps: Array<{
+  number: string;
+  image: string;
+  badgeClass: string;
+  title: string;
+  description: string;
+}> = [
+  {
+    number: '01',
+    image: '/images/how-it-works-bill.webp',
+    badgeClass: 'bg-coral text-white',
+    title: 'Enter your bill',
+    description:
+      'Start with the pre-tax bill and add your local tax rate if you know it.',
+  },
+  {
+    number: '02',
+    image: '/images/how-it-works-tip.webp',
+    badgeClass: 'bg-[#f7b94f] text-white',
+    title: 'Choose your tip',
+    description:
+      'Pick a common percentage or type your own amount for the service you received.',
+  },
+  {
+    number: '03',
+    image: '/images/how-it-works-split.webp',
+    badgeClass: 'bg-[#79b96c] text-white',
+    title: 'Split and settle',
+    description:
+      'Add your party size to see exactly what each person should pay.',
+  },
+];
 
 const Index = () => {
   const [bill, setBill] = useState('84.5');
@@ -228,7 +262,7 @@ const Index = () => {
                         <span className="sr-only">Custom tip percentage</span>
                         <span className="relative block">
                           <input
-                            className="field h-11 min-w-0 px-3 pr-9 text-center text-sm"
+                            className="field h-11 min-w-0 bg-white/40 px-3 pr-9 text-center text-sm placeholder:text-muted/70 focus:bg-white"
                             inputMode="decimal"
                             min="0"
                             step="1"
@@ -309,9 +343,10 @@ const Index = () => {
                   </div>
 
                   <div className="mt-4 grid grid-cols-2 gap-2">
-                    <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-coral/20 bg-coral/5 px-3 py-2.5 text-xs font-semibold text-ink">
+                    <label className="flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-xl bg-ink/[0.04] px-3.5 text-xs font-semibold text-ink transition-colors hover:bg-ink/[0.07]">
+                      <span>Tip before tax</span>
                       <input
-                        className="size-4 accent-coral"
+                        className="toggle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral/50"
                         type="checkbox"
                         checked={!tipOnAfterTax}
                         onChange={(event) =>
@@ -319,17 +354,16 @@ const Index = () => {
                         }
                         aria-label="Calculate tip before tax"
                       />
-                      Tip before tax
                     </label>
-                    <label className="flex cursor-pointer items-center gap-2 rounded-lg border border-coral/20 bg-coral/5 px-3 py-2.5 text-xs font-semibold text-ink">
+                    <label className="flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-xl bg-ink/[0.04] px-3.5 text-xs font-semibold text-ink transition-colors hover:bg-ink/[0.07]">
+                      <span>Round up share</span>
                       <input
-                        className="size-4 accent-coral"
+                        className="toggle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral/50"
                         type="checkbox"
                         checked={roundUp}
                         onChange={(event) => setRoundUp(event.target.checked)}
                         aria-label="Round up each person's share"
                       />
-                      Round up share
                     </label>
                   </div>
                 </div>
@@ -342,47 +376,55 @@ const Index = () => {
             className="scroll-mt-8 border-y border-ink/10 bg-white/55"
           >
             <div className="mx-auto max-w-6xl px-5 py-16 lg:px-8 lg:py-20">
-              <div className="max-w-2xl">
-                <p className="text-sm font-bold uppercase tracking-[0.14em] text-coral">
-                  How it works
-                </p>
-                <h2 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
-                  The math, without the mental math.
-                </h2>
-                <p className="mt-4 text-lg leading-8 text-muted">
-                  Tip Calculator keeps the numbers visible so you can make a
-                  quick, confident decision at the table.
-                </p>
+              <div className="grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+                <div className="relative mx-auto aspect-[4/3] w-full max-w-md overflow-hidden">
+                  <Image
+                    src="/images/tip-split-illustration.png"
+                    alt="Three friends splitting a restaurant bill together"
+                    fill
+                    sizes="(min-width: 1024px) 40vw, (min-width: 640px) 28rem, calc(100vw - 2.5rem)"
+                    className="object-cover object-center mix-blend-multiply"
+                  />
+                </div>
+                <div className="max-w-2xl">
+                  <p className="text-sm font-bold uppercase tracking-[0.14em] text-coral">
+                    How it works
+                  </p>
+                  <h2 className="mt-3 font-display text-3xl font-bold tracking-tight sm:text-4xl">
+                    The math, without the mental math.
+                  </h2>
+                  <p className="mt-4 text-lg leading-8 text-muted">
+                    Tip Calculator keeps the numbers visible so you can make a
+                    quick, confident decision at the table.
+                  </p>
+                </div>
               </div>
-              <div className="mt-12 grid gap-4 md:grid-cols-3">
-                {[
-                  [
-                    '01',
-                    'Enter your bill',
-                    'Start with the pre-tax bill and add your local tax rate if you know it.',
-                  ],
-                  [
-                    '02',
-                    'Choose your tip',
-                    'Pick a common percentage or type your own amount for the service you received.',
-                  ],
-                  [
-                    '03',
-                    'Split and settle',
-                    'Add your party size to see exactly what each person should pay.',
-                  ],
-                ].map(([number, title, description]) => (
-                  <article
-                    key={number}
-                    className="rounded-2xl border border-ink/10 bg-cream p-6"
-                  >
-                    <span className="font-display text-4xl font-bold text-coral/70">
-                      {number}
-                    </span>
-                    <h3 className="mt-8 text-lg font-bold">{title}</h3>
-                    <p className="mt-3 leading-7 text-muted">{description}</p>
-                  </article>
-                ))}
+              <div className="mx-auto mt-12 grid max-w-[68rem] gap-5 md:grid-cols-3 lg:gap-7">
+                {steps.map(
+                  ({ number, image, badgeClass, title, description }) => (
+                    <article
+                      key={number}
+                      className="group overflow-hidden rounded-[1.75rem] border border-ink/10 bg-cream/70 p-6"
+                    >
+                      <div className="relative aspect-[3/2] overflow-hidden">
+                        <Image
+                          src={image}
+                          alt=""
+                          fill
+                          sizes="(min-width: 768px) 30vw, calc(100vw - 4.5rem)"
+                          className="object-cover object-center mix-blend-multiply transition-transform duration-300 group-hover:scale-[1.02]"
+                        />
+                        <span
+                          className={`absolute left-4 top-4 flex size-11 items-center justify-center rounded-full font-display text-xl font-bold shadow-soft ${badgeClass}`}
+                        >
+                          {number}
+                        </span>
+                      </div>
+                      <h3 className="mt-5 text-xl font-bold">{title}</h3>
+                      <p className="mt-3 leading-7 text-muted">{description}</p>
+                    </article>
+                  ),
+                )}
               </div>
             </div>
           </section>
