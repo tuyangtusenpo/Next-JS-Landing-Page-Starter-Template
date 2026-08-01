@@ -1,0 +1,56 @@
+@tailwind base;
+
+@tailwind components;
+
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream font-sans text-ink;
+  }
+
+  ::selection {
+    @apply bg-coral text-white;
+  }
+}
+
+@layer components {
+  .field {
+    @apply h-12 w-full rounded-xl border border-ink/15 bg-cream px-4 text-base font-semibold text-ink outline-none transition-colors placeholder:text-muted/60 focus:border-coral focus:ring-2 focus:ring-coral/20;
+  }
+
+  .shadow-card {
+    box-shadow: 0 24px 80px rgba(45, 42, 38, 0.12);
+  }
+
+  .shadow-soft {
+    box-shadow: 0 8px 24px rgba(45, 42, 38, 0.12);
+  }
+
+  .toggle {
+    @apply h-6 w-11 cursor-pointer appearance-none rounded-full bg-ink/15 transition-colors;
+  }
+
+  .toggle:checked {
+    @apply bg-coral;
+  }
+
+  .toggle::before {
+    content: '';
+    display: block;
+    height: 1.25rem;
+    width: 1.25rem;
+    margin: 0.125rem;
+    border-radius: 9999px;
+    background: white;
+    transition: transform 150ms ease;
+  }
+
+  .toggle:checked::before {
+    transform: translateX(1.25rem);
+  }
+}
